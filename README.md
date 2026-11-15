@@ -13,13 +13,26 @@ A full-stack school management system designed to handle users, courses, class s
 * **Repository:** [ThomasParratt/school-system](https://github.com/ThomasParratt/school-system)
 * **The Architecture:** Single Page Application built with **Vite + React** paired with a **Node.js** REST API backend.
 * **Data Layer:** Database schema designed in **PostgreSQL** (using Prisma) with separate dashboards and permissions for Administrators, Instructors, and Students.
-* **API Documentation:** Built and fully documented using the **OpenAPI Specification** so the API is easy to explore and validate.
-* **DevOps & Testing:** Fully containerized using **Docker Compose** so the app runs the same way on my machine as it does anywhere else. Automated via **GitHub Actions** to run a **Vitest** test suite before deploying to **AWS**.
+* **Contract-First API:** The **OpenAPI** spec is the single source of truth. Every request is validated against it at runtime (auth, roles, params and bodies), the frontend's TypeScript types are generated from it, and the tests check every response against it.
+* **DevOps & Testing:** Fully containerized using **Docker Compose** (with health checks in production), so the app runs the same way on my machine as it does anywhere else. **GitHub Actions** runs a **Vitest** integration test suite against a real PostgreSQL database plus frontend lint, build and type checks. Previously deployed to **AWS EC2**.
+* **Code Quality:** Git hooks (Husky) run secret scanning, ESLint, type checks and tests before code is pushed, and commits follow Conventional Commits.
 
 #### 🗺️ Next Up on the Roadmap:
 * [ ] Secure token storage: Move JWTs from localStorage to HttpOnly, SameSite cookies for better security.
 * [ ] Database scalability: Add pagination and search filters for the users, courses, and sessions lists.
-* [ ] Docker reliability: Add health checks into the production Docker Compose setup.
+* [x] Docker reliability: Add health checks into the production Docker Compose setup.
+* [x] Enforce the OpenAPI spec at runtime and generate frontend types from it.
+
+---
+
+### 🏆 Hackathon: Lease Loop (Northfina × Hive Helsinki, Nov 2026)
+A two-day hackathon to build a circular-economy leasing app: one e-bike, laptop or tractor, leased across three lives.
+
+* **Repository:** [ThomasParratt/lease-loop](https://github.com/ThomasParratt/lease-loop) (tag `hackathon-submission` marks the submitted state)
+* **What we built:** The full lease lifecycle, from quote, application and signing through monthly invoicing to buyout, return or early exit. Returned items are assessed, refurbished and matched to the next customer on a waiting list, and an asset "passport" tracks each item's lives and the CO₂ and money saved.
+* **The Stack:** **Next.js** (App Router) + **TypeScript**, **Prisma** with **SQLite**, **Tailwind CSS** and **Zod**, in four languages (English, Finnish, Swedish and Estonian).
+* **Correctness First:** Pricing rules are pure, tested functions: price locked at quote time, VAT taken from each invoice's date, and month-end and leap-year due dates. All ten judging scenarios pass both as table-driven tests and end to end against a real database, and property tests prove the invoices always add up to the quote.
+* **Trust:** A tamper-evident audit chain records every state change, and role-based authorization is checked before every action.
 
 ---
 
@@ -30,17 +43,17 @@ A full-stack school management system designed to handle users, courses, class s
 * **Core Skills:** Memory management, Object-Oriented Programming (OOP), Data Structures & Algorithms
 
 #### **Frontend & Web UI**
-* **Frameworks & Tools:** React.js, Vite, HTML5 / CSS3 / TailwindCSS
+* **Frameworks & Tools:** React.js, Next.js, React Native, Vite, HTML5 / CSS3 / TailwindCSS
 * **API Integration:** OpenAPI, RESTful APIs
 
 #### **Backend & Databases**
-* **Runtimes & Frameworks:** Node.js, Express, Prisma ORM
-* **Testing & Security:** Vitest (Unit & Integration testing), Role-Based Access Control (RBAC)
+* **Runtimes & Frameworks:** Node.js, Express, Prisma ORM, Zod
+* **Testing & Security:** Vitest (Unit, Integration & Property-based testing), Role-Based Access Control (RBAC)
 * **Databases:** PostgreSQL, SQLite
 
 #### **DevOps & Cloud**
 * **Containerization:** Docker, Docker Compose
-* **CI/CD & Workflows:** GitHub Actions, Git / GitHub, Git Copilot
+* **CI/CD & Workflows:** GitHub Actions, Git / GitHub, Husky, GitHub Copilot
 * **Cloud Infrastructure:** AWS (EC2, S3 basics)
 
 ---

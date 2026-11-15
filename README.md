@@ -26,7 +26,7 @@ A full-stack school management system designed to handle users, courses, class s
 ---
 
 ### 🏆 Hackathon: Lease Loop (Northfina × Hive Helsinki, Nov 2026)
-A two-day hackathon to build a circular-economy leasing app: one e-bike, laptop or tractor, leased across three lives.
+🥇 **Joint winners** of a 24-hour hackathon to build a circular-economy leasing app: one e-bike, laptop or tractor, leased across three lives.
 
 * **Repository:** [ThomasParratt/lease-loop](https://github.com/ThomasParratt/lease-loop) (tag `hackathon-submission` marks the submitted state)
 * **What we built:** The full lease lifecycle, from quote, application and signing through monthly invoicing to buyout, return or early exit. Returned items are assessed, refurbished and matched to the next customer on a waiting list, and an asset "passport" tracks each item's lives and the CO₂ and money saved.

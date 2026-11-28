@@ -13,13 +13,16 @@ A full-stack school management system designed to handle users, courses, class s
 * **Repository:** [ThomasParratt/school-system](https://github.com/ThomasParratt/school-system)
 * **The Architecture:** Single Page Application built with **Vite + React** paired with a **Node.js** REST API backend.
 * **Data Layer:** Database schema designed in **PostgreSQL** (using Prisma) with separate dashboards and permissions for Administrators, Instructors, and Students.
+* **Account Security:** New accounts must replace the password an administrator set for them on first login. Until then, the API refuses every other request.
 * **Contract-First API:** The **OpenAPI** spec is the single source of truth. Every request is validated against it at runtime (auth, roles, params and bodies), the frontend's TypeScript types are generated from it, and the tests check every response against it.
 * **DevOps & Testing:** Fully containerized using **Docker Compose** (with health checks in production), so the app runs the same way on my machine as it does anywhere else. **GitHub Actions** runs a **Vitest** integration test suite against a real PostgreSQL database plus frontend lint, build and type checks. Previously deployed to **AWS EC2**.
 * **Code Quality:** Git hooks (Husky) run secret scanning, ESLint, type checks and tests before code is pushed, and commits follow Conventional Commits.
 
 #### 🗺️ Next Up on the Roadmap:
 * [ ] Secure token storage: Move JWTs from localStorage to HttpOnly, SameSite cookies for better security.
-* [ ] Database scalability: Add pagination and search filters for the users, courses, and sessions lists.
+* [ ] Password reset: Let users who forget their password set a new one securely.
+* [x] First-login password change: Accounts an administrator creates must choose their own password.
+* [x] Database scalability: Add pagination and search filters for the users, courses, and sessions lists.
 * [x] Docker reliability: Add health checks into the production Docker Compose setup.
 * [x] Enforce the OpenAPI spec at runtime and generate frontend types from it.
 

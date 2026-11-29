@@ -6,10 +6,10 @@ Having gone through the peer-to-peer curriculum at Hive, I bring a solid underst
 
 ---
 
-### <img src="https://raw.githubusercontent.com/ThomasParratt/school-system/main/frontend/public/favicon.svg" alt="" width="28" align="center"> Featured Project: Classdesk (MVP)
+### <img src="https://raw.githubusercontent.com/ThomasParratt/school-system/main/frontend/public/favicon.svg" alt="" width="28" align="center"> Featured Project: Classdesk
 Classdesk is a full-stack school management app designed to handle users, courses, class sessions, and enrollments. I built this project to solve real-world administrative headaches based on direct feedback from students and staff at a local language school.
 
-* **Status:** **Active MVP** (The core layout, user routing, and database are fully operational; currently working on new features).
+* **Status:** Core features complete and covered by integration tests; not yet deployed to production. Currently hardening it for real-world use.
 * **Repository:** [ThomasParratt/school-system](https://github.com/ThomasParratt/school-system)
 * **The Architecture:** Single Page Application built with **Vite + React** paired with a **Node.js** REST API backend.
 * **Data Layer:** Database schema designed in **PostgreSQL** (using Prisma) with separate dashboards and permissions for Administrators, Instructors, and Students.
@@ -19,12 +19,10 @@ Classdesk is a full-stack school management app designed to handle users, course
 * **Code Quality:** Git hooks (Husky) run secret scanning, ESLint, type checks and tests before code is pushed, and commits follow Conventional Commits.
 
 #### 🗺️ Next Up on the Roadmap:
-* [ ] Secure token storage: Move JWTs from localStorage to HttpOnly, SameSite cookies for better security.
-* [ ] Password reset: Let users who forget their password set a new one securely.
-* [x] First-login password change: Accounts an administrator creates must choose their own password.
-* [x] Database scalability: Add pagination and search filters for the users, courses, and sessions lists.
-* [x] Docker reliability: Add health checks into the production Docker Compose setup.
-* [x] Enforce the OpenAPI spec at runtime and generate frontend types from it.
+* [ ] Secure token storage: move JWTs from localStorage to HttpOnly, SameSite cookies.
+* [ ] HTTPS in production.
+* [ ] Soft-delete users so deleting one no longer cascades to their courses and sessions.
+* [ ] Scheduling rules: block sessions an instructor can't travel to in time.
 
 ---
 

@@ -6,8 +6,8 @@ Having gone through the peer-to-peer curriculum at Hive, I bring a solid underst
 
 ---
 
-### 🚀 Featured Project: School Management System (MVP)
-A full-stack school management system designed to handle users, courses, class sessions, and enrollments. I built this project to solve real-world administrative headaches based on direct feedback from students and staff at a local language school.
+### <img src="https://raw.githubusercontent.com/ThomasParratt/school-system/main/frontend/public/favicon.svg" alt="" width="28" align="center"> Featured Project: Classdesk (MVP)
+Classdesk is a full-stack school management app designed to handle users, courses, class sessions, and enrollments. I built this project to solve real-world administrative headaches based on direct feedback from students and staff at a local language school.
 
 * **Status:** **Active MVP** (The core layout, user routing, and database are fully operational; currently working on new features).
 * **Repository:** [ThomasParratt/school-system](https://github.com/ThomasParratt/school-system)
@@ -28,7 +28,7 @@ A full-stack school management system designed to handle users, courses, class s
 
 ---
 
-### 🏆 Hackathon: Lease Loop (Northfina × Hive Helsinki, Nov 2026)
+### <img src="https://raw.githubusercontent.com/ThomasParratt/lease-loop/main/docs/logo.svg" alt="" width="28" align="center"> Hackathon: Lease Loop (Northfina × Hive Helsinki, Nov 2026)
 🥇 **Joint winners** of a 24-hour hackathon to build a circular-economy leasing app: one e-bike, laptop or tractor, leased across three lives.
 
 * **Repository:** [ThomasParratt/lease-loop](https://github.com/ThomasParratt/lease-loop) (tag `hackathon-submission` marks the submitted state)

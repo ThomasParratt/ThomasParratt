@@ -14,6 +14,7 @@ Classdesk is a full-stack school management app designed to handle users, course
 * **The Architecture:** Single Page Application built with **Vite + React** paired with a **Node.js** REST API backend.
 * **Data Layer:** Database schema designed in **PostgreSQL** (using Prisma) with separate dashboards and permissions for Administrators, Instructors, and Students.
 * **Account Security:** New accounts must replace the password an administrator set for them on first login. Until then, the API refuses every other request.
+* **Scheduling Rules:** Every new or moved lesson is checked against the instructor's day: no double booking, and enough time to travel between locations by public transport or on foot, using Finland's **Digitransit** journey planner (GraphQL) plus a 10-minute buffer. Classrooms can't be double-booked either, and a printable daily room schedule shows every room at a glance.
 * **Contract-First API:** The **OpenAPI** spec is the single source of truth. Every request is validated against it at runtime (auth, roles, params and bodies), the frontend's TypeScript types are generated from it, and the tests check every response against it.
 * **DevOps & Testing:** Fully containerized using **Docker Compose** (with health checks in production), so the app runs the same way on my machine as it does anywhere else. **GitHub Actions** runs a **Vitest** integration test suite against a real PostgreSQL database plus frontend lint, build and type checks. Previously deployed to **AWS EC2**.
 * **Code Quality:** Git hooks (Husky) run secret scanning, ESLint, type checks and tests before code is pushed, and commits follow Conventional Commits.
@@ -22,7 +23,7 @@ Classdesk is a full-stack school management app designed to handle users, course
 * [ ] Secure token storage: move JWTs from localStorage to HttpOnly, SameSite cookies.
 * [ ] HTTPS in production.
 * [ ] Soft-delete users so deleting one no longer cascades to their courses and sessions.
-* [ ] Scheduling rules: block sessions an instructor can't travel to in time.
+* [ ] End-to-end tests in a real browser.
 
 ---
 
@@ -45,7 +46,7 @@ Classdesk is a full-stack school management app designed to handle users, course
 
 #### **Frontend & Web UI**
 * **Frameworks & Tools:** React.js, Next.js, React Native, Vite, HTML5 / CSS3 / TailwindCSS
-* **API Integration:** OpenAPI, RESTful APIs
+* **API Integration:** OpenAPI, RESTful APIs, GraphQL
 
 #### **Backend & Databases**
 * **Runtimes & Frameworks:** Node.js, Express, Prisma ORM, Zod

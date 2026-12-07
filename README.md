@@ -38,25 +38,37 @@ Classdesk is a full-stack school management app designed to handle users, course
 
 ---
 
+### <img src="https://raw.githubusercontent.com/ThomasParratt/WordGuesser/main/public/favicon.svg" alt="" width="28" align="center"> Side Project: Hunch (Multiplayer Word Game)
+A five-letter word-guessing game where friends race each other online: everyone gets the same hidden word at the same moment, and the fastest solver wins.
+
+* **Play it:** [word-guesser-iota.vercel.app](https://word-guesser-iota.vercel.app) · **Repository:** [ThomasParratt/WordGuesser](https://github.com/ThomasParratt/WordGuesser)
+* **Online Races:** Create a room, share its four-letter code, and 2–6 players start together after a 3-2-1 countdown. Small boards show each opponent's progress in colours only, so their letters stay hidden.
+* **The Server Is the Authority:** A **Go** server talking over **WebSockets** picks the word, checks every guess and times every player, so the answer never reaches the browser and finishing times can't be faked.
+* **Concurrency:** Each room runs in its own goroutine that owns its state. Connections and timers send it events over channels, so rooms need no locks.
+* **Testing:** Go integration tests play full games against a real server (lobby rules, scoring, rankings, giving up and rematches) and run under the race detector.
+* **The Stack:** **React**, **Vite** and **Tailwind CSS** on **Vercel**, with the Go server on **Render**. I built the server with an AI coding assistant as a way to learn Go: I made the key design decisions and worked through each part of the code.
+
+---
+
 ### 🛠️ Technical Toolbox
 
 #### **Languages & Foundations**
-* **Languages:** JavaScript (ES6+), TypeScript, C++, C
+* **Languages:** JavaScript (ES6+), TypeScript, Go, C++, C
 * **Core Skills:** Memory management, Object-Oriented Programming (OOP), Data Structures & Algorithms
 
 #### **Frontend & Web UI**
 * **Frameworks & Tools:** React.js, Next.js, React Native, Vite, HTML5 / CSS3 / TailwindCSS
-* **API Integration:** OpenAPI, RESTful APIs, GraphQL
+* **API Integration:** OpenAPI, RESTful APIs, GraphQL, WebSockets
 
 #### **Backend & Databases**
 * **Runtimes & Frameworks:** Node.js, Express, Prisma ORM, Zod
-* **Testing & Security:** Vitest (Unit, Integration & Property-based testing), Role-Based Access Control (RBAC)
+* **Testing & Security:** Vitest (Unit, Integration & Property-based testing), Go testing with the race detector, Role-Based Access Control (RBAC)
 * **Databases:** PostgreSQL, SQLite
 
 #### **DevOps & Cloud**
 * **Containerization:** Docker, Docker Compose
 * **CI/CD & Workflows:** GitHub Actions, Git / GitHub, Husky, GitHub Copilot
-* **Cloud Infrastructure:** AWS (EC2, S3 basics)
+* **Cloud Infrastructure:** AWS (EC2, S3 basics), Vercel, Render
 
 ---
 
